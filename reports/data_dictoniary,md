@@ -1,0 +1,225 @@
+# Bluestock Mutual Fund Analytics – Data Dictionary
+
+## 1. Project Overview
+
+This data dictionary documents the datasets and database tables used in the Bluestock Mutual Fund Analytics project.
+
+**Database:** SQLite  
+**Database file:** `bluestock_mf.db`  
+**Data processing:** Python, Pandas, SQLAlchemy  
+**Number of database tables:** 12
+
+## 2. Dimension Tables
+
+### dim_fund
+
+| Column | Data type | Description |
+|---|---|---|
+| amfi_code | INTEGER | Unique AMFI scheme identifier; primary key |
+| fund_house | TEXT | Mutual fund company |
+| scheme_name | TEXT | Name of the mutual fund scheme |
+| category | TEXT | Broad fund category |
+| sub_category | TEXT | Specific fund category |
+| plan | TEXT | Direct or Regular plan |
+| launch_date | DATE | Scheme launch date |
+| benchmark | TEXT | Benchmark index |
+| expense_ratio_pct | REAL | Annual expense ratio percentage |
+| exit_load_pct | REAL | Exit load percentage |
+| min_sip_amount | REAL | Minimum SIP investment |
+| min_lumpsum_amount | REAL | Minimum lump-sum investment |
+| fund_manager | TEXT | Scheme fund manager |
+| risk_category | TEXT | Scheme risk classification |
+| sebi_category_code | TEXT | SEBI category identifier |
+
+### dim_fund_house
+
+| Column | Data type | Description |
+|---|---|---|
+| fund_house_id | INTEGER | Unique fund house identifier; primary key |
+| fund_house | TEXT | Mutual fund company name |
+
+### dim_date
+
+| Column | Data type | Description |
+|---|---|---|
+| date | TEXT | Calendar date; primary key |
+| year | INTEGER | Calendar year |
+| month | INTEGER | Month number |
+| month_name | TEXT | Month name |
+| quarter | INTEGER | Calendar quarter |
+
+## 3. Fact Tables
+
+### fact_nav
+
+| Column | Data type | Description |
+|---|---|---|
+| amfi_code | INTEGER | Mutual fund scheme identifier; foreign key |
+| date | TEXT | NAV date; foreign key |
+| nav | REAL | Net Asset Value of the scheme |
+
+### fact_transactions
+
+| Column | Data type | Description |
+|---|---|---|
+| transaction_id | INTEGER | Unique transaction identifier; primary key |
+| investor_id | TEXT | Investor identifier |
+| transaction_date | TEXT | Date of transaction |
+| amfi_code | INTEGER | Mutual fund scheme identifier |
+| transaction_type | TEXT | SIP, Lumpsum or Redemption |
+| amount_inr | REAL | Transaction amount in Indian rupees |
+| state | TEXT | Investor's state |
+| city | TEXT | Investor's city |
+| city_tier | TEXT | City classification |
+| age_group | TEXT | Investor age group |
+| gender | TEXT | Investor gender |
+| annual_income_lakh | REAL | Annual income in lakhs |
+| payment_mode | TEXT | Payment method |
+| kyc_status | TEXT | KYC verification status |
+
+### fact_performance
+
+| Column | Data type | Description |
+|---|---|---|
+| amfi_code | INTEGER | Mutual fund scheme identifier; primary key |
+| return_1yr_pct | REAL | One-year scheme return |
+| return_3yr_pct | REAL | Three-year scheme return |
+| return_5yr_pct | REAL | Five-year scheme return |
+| benchmark_3yr_pct | REAL | Three-year benchmark return |
+| alpha | REAL | Risk-adjusted excess return measure |
+| beta | REAL | Market sensitivity measure |
+| sharpe_ratio | REAL | Risk-adjusted return measure |
+| sortino_ratio | REAL | Downside-risk-adjusted return measure |
+| std_dev_ann_pct | REAL | Annualised standard deviation |
+| max_drawdown_pct | REAL | Maximum peak-to-trough decline |
+| aum_crore | REAL | Assets under management in crore |
+| expense_ratio_pct | REAL | Expense ratio percentage |
+| morningstar_rating | REAL | Morningstar rating |
+| risk_grade | TEXT | Scheme risk grade |
+| expense_ratio_flag | INTEGER | Indicates whether expense ratio is outside the accepted range |
+
+### fact_aum
+
+| Column | Data type | Description |
+|---|---|---|
+| date | TEXT | Reporting date; foreign key |
+| fund_house_id | INTEGER | Fund house identifier; foreign key |
+| aum_lakh_crore | REAL | AUM in lakh crore |
+| aum_crore | REAL | AUM in crore |
+| num_schemes | INTEGER | Number of schemes managed |
+
+### fact_portfolio_holdings
+
+| Column | Data type | Description |
+|---|---|---|
+| amfi_code | INTEGER | Mutual fund scheme identifier |
+| stock_symbol | TEXT | Stock ticker symbol |
+| stock_name | TEXT | Company name |
+| sector | TEXT | Industry sector |
+| weight_pct | REAL | Portfolio allocation percentage |
+| market_value_cr | REAL | Holding market value in crore |
+| current_price_inr | REAL | Current stock price in INR |
+| portfolio_date | TEXT | Portfolio reporting date |
+
+### fact_benchmark_indices
+
+| Column | Data type | Description |
+|---|---|---|
+| date | TEXT | Index observation date |
+| index_name | TEXT | Benchmark index name |
+| close_value | REAL | Index closing value |
+
+### fact_monthly_sip_inflows
+
+| Column | Data type | Description |
+|---|---|---|
+| month | TEXT | Reporting month |
+| sip_inflow_crore | REAL | Monthly SIP inflow in crore |
+| active_sip_accounts_crore | REAL | Active SIP accounts in crore |
+| new_sip_accounts_lakh | REAL | New SIP accounts in lakh |
+| sip_aum_lakh_crore | REAL | SIP AUM in lakh crore |
+| yoy_growth_pct | REAL | Year-on-year SIP growth percentage |
+
+### fact_category_inflows
+
+| Column | Data type | Description |
+|---|---|---|
+| month | TEXT | Reporting month |
+| category | TEXT | Mutual fund category |
+| net_inflow_crore | REAL | Net investment inflow in crore |
+
+### fact_industry_folio_count
+
+| Column | Data type | Description |
+|---|---|---|
+| month | TEXT | Reporting month |
+| total_folios_crore | REAL | Total industry folios in crore |
+| equity_folios_crore | REAL | Equity folios in crore |
+| debt_folios_crore | REAL | Debt folios in crore |
+| hybrid_folios_crore | REAL | Hybrid folios in crore |
+| others_folios_crore | REAL | Other folios in crore |
+
+## 4. Data Sources
+
+| Dataset | Source |
+|---|---|
+| Fund master | Provided project CSV |
+| NAV history | Provided project CSV |
+| Investor transactions | Provided project CSV |
+| Portfolio holdings | Provided project CSV |
+| Benchmark indices | Provided project CSV |
+| AUM by fund house | Provided project CSV |
+| Monthly SIP inflows | Provided project CSV |
+| Category inflows | Provided project CSV |
+| Industry folio count | Provided project CSV |
+| Scheme performance | Provided project CSV |
+| Live NAV records | MFAPI API |
+
+## 5. Data Cleaning and Validation
+
+The following data quality operations were performed:
+
+- Converted date columns into standard date formats.
+- Converted numeric columns into appropriate numeric data types.
+- Removed duplicate records where applicable.
+- Removed invalid or non-positive NAV values.
+- Removed invalid transaction amounts.
+- Standardised transaction types and KYC status values.
+- Checked expense ratios against the 0.1%–2.5% range.
+- Preserved missing SIP year-on-year growth values instead of replacing them with zero.
+- Validated AMFI scheme codes against NAV history.
+- Loaded cleaned datasets into SQLite.
+
+## 6. Database Summary
+
+| Metric | Result |
+|---|---:|
+| Database tables | 12 |
+| Dimension tables | 3 |
+| Fact tables | 9 |
+| Fund schemes | 40 |
+| Fund houses | 10 |
+| NAV records | 46,000 |
+| Transaction records | 32,778 |
+| Total records across all tables | 88,849 |
+
+## 7. Analytical SQL Queries
+
+The database supports the following analyses:
+
+1. Top five mutual funds by AUM.
+2. Average NAV per month.
+3. SIP year-on-year growth.
+4. Transactions by state.
+5. Funds with expense ratios below 1%.
+6. Transactions by transaction type.
+7. Number of schemes by fund house.
+8. Fund distribution by risk grade.
+9. Average returns by fund category.
+10. Portfolio sector allocation.
+
+---
+
+**Project:** Bluestock Mutual Fund Analytics  
+**Documentation:** Data Dictionary  
+**Database:** SQLite
