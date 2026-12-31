@@ -1,0 +1,35 @@
+# Python cache and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Raw and processed datasets
+data/raw/
+data/processed/
+*.csv
+
+# Sensitive configuration
+.env
+.env.*
+
+# Power BI files
+*.pbix
+*.pbit
+
+# Dashboard screenshots and exported reports
+PAGE*.png
+reports/*.pdf
+reports/*.pptx
+reports/charts/
+
+# Temporary files
+*.tmp
+.DS_Store
+Thumbs.db
